@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stoploss-reconciler"
+version = "0.1.0"
+description = "Stop-loss reconciliation and position watchdog for crypto futures bots (exchange-agnostic, Toobit split-layout supported)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "alipydev" }]
+keywords = ["crypto", "futures", "trading", "stop-loss", "risk-management", "ccxt"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Developers",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/alipydev/stoploss-reconciler"
+Issues = "https://github.com/alipydev/stoploss-reconciler/issues"
+Changelog = "https://github.com/alipydev/stoploss-reconciler/blob/main/CHANGELOG.md"
+
+[project.scripts]
+stoploss-livecheck = "stoploss_reconciler.livecheck:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
